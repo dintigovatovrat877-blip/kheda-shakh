@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHEDA SHAKH — женская одежда и косметика</title>
+<style>
+  :root{
+    --gold:#d4af37;
+    --gold-light:#f0d98c;
+    --black:#0b0b0b;
+    --dark:#141414;
+    --card:#1a1a1a;
+    --text:#f2ede3;
+    --muted:#b8b0a0;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Georgia','Times New Roman',serif;
+    background:var(--black);
+    color:var(--text);
+  }
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(11,11,11,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(212,175,55,.25);
+  }
+  .nav{
+    max-width:1100px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 20px;gap:16px;
+  }
+  .logo{display:flex;flex-direction:column;align-items:center;line-height:1;}
+  .logo svg{display:block;}
+  .logo-name{
+    font-family:'Georgia',serif;
+    letter-spacing:.32em;
+    color:var(--gold);
+    font-size:15px;
+    margin-top:4px;
+    text-indent:.32em;
+  }
+  nav ul{display:flex;gap:26px;list-style:none;flex-wrap:wrap;}
+  nav a{
+    color:var(--text);text-decoration:none;font-size:16px;
+    letter-spacing:.06em;
+    padding:6px 2px;border-bottom:1px solid transparent;
+    transition:.25s;
+  }
+  nav a:hover{color:var(--gold);border-bottom-color:var(--gold);}
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:78vh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;
+    padding:60px 24px;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(212,175,55,.12), transparent 55%),
+      radial-gradient(ellipse at 75% 80%, rgba(120,80,30,.18), transparent 60%),
+      linear-gradient(160deg,#0b0b0b 0%,#1c150c 100%);
+    position:relative;overflow:hidden;
+  }
+  .hero .monogram{margin-bottom:26px;animation:fadeUp 1s ease both;}
+  .hero h1{
+    font-size:clamp(30px,6vw,54px);
+    font-weight:normal;
+    letter-spacing:.08em;
+    animation:fadeUp .9s .15s ease both;
+  }
+  .hero h1 span{color:var(--gold);}
+  .hero p{
+    max-width:560px;margin:22px auto 34px;
+    color:var(--muted);font-size:clamp(16px,2.4vw,19px);
+    line-height:1.65;
+    animation:fadeUp .9s .3s ease both;
+  }
+  .btn{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--gold),#b8912a);
+    color:#141414;
+    text-decoration:none;
+    font-family:'Georgia',serif;
+    font-size:17px;letter-spacing:.12em;
+    padding:16px 46px;border-radius:40px;
+    border:none;cursor:pointer;
+    transition:transform .25s, box-shadow .25s;
+    animation:fadeUp .9s .45s ease both;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(212,175,55,.35);}
+  .scroll-hint{
+    position:absolute;bottom:24px;left:50%;transform:translateX(-50%);
+    color:var(--gold);font-size:26px;
+    animation:bounce 1.8s infinite;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+  @keyframes bounce{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,8px);}}
+  /* ---------- SECTIONS ---------- */
+  section{max-width:1100px;margin:0 auto;padding:70px 20px;}
+  .sec-title{
+    text-align:center;font-size:clamp(24px,4vw,34px);
+    font-weight:normal;letter-spacing:.1em;margin-bottom:10px;
+  }
+  .sec-title span{color:var(--gold);}
+  .sec-sub{
+    text-align:center;color:var(--muted);
+    margin-bottom:44px;font-size:16px;
+  }
+  .divider{
+    width:70px;height:1px;margin:14px auto 12px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+  /* catalog */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:22px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid rgba(212,175,55,.18);
+    border-radius:14px;
+    overflow:hidden;
+    transition:transform .3s, box-shadow .3s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(212,175,55,.15);}
+  .card-img{
+    height:210px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:56px;
+    background:linear-gradient(145deg,#221a0e,#141210);
+    border-bottom:1px solid rgba(212,175,55,.2);
+  }
+  .card-body{padding:18px 18px 20px;flex:1;display:flex;flex-direction:column;}
+  .card h3{font-weight:normal;font-size:19px;letter-spacing:.04em;}
+  .card p{color:var(--muted);font-size:14px;margin:8px 0 14px;flex:1;line-height:1.5;}
+  .price{color:var(--gold);font-size:18px;letter-spacing:.05em;}
+  .badge{
+    display:inline-block;align-self:flex-start;
+    font-size:11px;letter-spacing:.14em;
+    color:var(--gold);border:1px solid var(--gold);
+    border-radius:20px;padding:3px 12px;margin-bottom:10px;
+  }
+  /* about */
+  .about{background:linear-gradient(180deg,var(--black),#120e07);}
+  .about-text{max-width:700px;margin:0 auto;text-align:center;color:var(--muted);font-size:17px;line-height:1.8;}
+  /* reviews */
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+  .review{
+    background:var(--card);border:1px solid rgba(212,175,55,.18);
+    border-radius:14px;padding:24px;
+  }
+  .stars{color:var(--gold);letter-spacing:3px;margin-bottom:10px;}
+  .review p{color:var(--muted);font-size:15px;line-height:1.6;}
+  .review .who{margin-top:14px;color:var(--gold);font-size:14px;letter-spacing:.08em;}
+  /* contacts */
+  .contact-wrap{max-width:560px;margin:0 auto;text-align:center;}
+  .contact-item{margin:12px 0;font-size:17px;}
+  .contact-item a{color:var(--gold);text-decoration:none;}
+  .contact-item a:hover{text-decoration:underline;}
+  form{display:flex;flex-direction:column;gap:14px;margin-top:30px;}
+  input,textarea{
+    background:#1a1a1a;border:1px solid rgba(212,175,55,.3);
+    border-radius:10px;padding:14px 16px;
+    color:var(--text);font-family:inherit;font-size:16px;outline:none;
+    transition:border-color .25s;
+  }
+  input:focus,textarea:focus{border-color:var(--gold);}
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid rgba(212,175,55,.25);
+    padding:34px 20px;text-align:center;color:var(--muted);font-size:14px;
+  }
+  footer .f-logo{color:var(--gold);letter-spacing:.3em;font-size:15px;margin-bottom:8px;}
+  @media(max-width:640px){
+    .nav{flex-direction:column;gap:10px;}
+    nav ul{gap:16px;justify-content:center;}
+    .hero{min-height:70vh;}
+  }
+
+  /* Плавающая кнопка WhatsApp */
+  .wa-float{
+    position:fixed; right:20px; bottom:20px; z-index:99;
+    display:flex; align-items:center; gap:10px;
+    background:#25D366; color:#fff; text-decoration:none;
+    font-weight:600; font-size:15px; letter-spacing:.02em;
+    padding:13px 20px; border-radius:40px;
+    box-shadow:0 6px 22px rgba(37,211,102,.45);
+    transition:transform .25s, box-shadow .25s;
+  }
+  .wa-float:hover{ transform:translateY(-3px); box-shadow:0 10px 28px rgba(37,211,102,.6); }
+  .wa-float svg{ width:24px; height:24px; fill:#fff; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#" style="text-decoration:none">
+      <div class="logo">
+        <svg width="64" height="50" viewBox="0 0 150 112">
+        <defs>
+          <linearGradient id="gld1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f6dfa0"/>
+            <stop offset="0.5" stop-color="#d4af37"/>
+            <stop offset="1" stop-color="#a8791e"/>
+          </linearGradient>
+        </defs>
+        <text x="36" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="80" font-style="italic" fill="url(#gld1)">S</text>
+        <text x="70" y="96" font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="url(#gld1)">H</text>
+        <g fill="url(#gld1)" stroke="none">
+          <path d="M14 104 C7 88 5 66 13 48 C19 34 29 25 42 20" fill="none" stroke="url(#gld1)" stroke-width="2" stroke-linecap="round"/>
+          <g transform="translate(10,92) rotate(-40)"><path d="M0 0 C4 -6 12 -8 18 -6 C14 0 6 2 0 0 Z"/></g>
+          <g transform="translate(9,64) rotate(-70)"><path d="M0 0 C4 -6 12 -8 18 -6 C14 0 6 2 0 0 Z"/></g>
+          <g transform="translate(16,48) rotate(-105)"><path d="M0 0 C4 -6 12 -8 18 -6 C14 0 6 2 0 0 Z"/></g>
+          <g transform="translate(27,31) rotate(-135)"><path d="M0 0 C4 -6 12 -8 18 -6 C14 0 6 2 0 0 Z"/></g>
+          <g transform="translate(39,21) rotate(-160)"><path d="M0 0 C4 -6 12 -8 18 -6 C14 0 6 2 0 0 Z"/></g>
+        </g>
+        <g fill="none" stroke="url(#gld1)" stroke-width="1.6" stroke-linecap="round">
+          <g transform="translate(46,15)">
+            <path d="M0 0 c-1.5 -2.5 1 -5 3.5 -4.5 c3 0.7 4 4.5 2 7 c-2.5 3 -7.5 2.5 -9 -0.5 c-2.5 -4.5 1.5 -10 7 -10.5 c7 -0.5 12 5.5 10 12"/>
+            <path d="M9 -13 c4 -1 8 2 8 6"/>
+            <path d="M-11 -4 c-2 5 1 10 6 12"/>
+          </g>
+          <g transform="translate(11,68) scale(0.85)">
+            <path d="M0 0 c-1.5 -2.5 1 -5 3.5 -4.5 c3 0.7 4 4.5 2 7 c-2.5 3 -7.5 2.5 -9 -0.5 c-2.5 -4.5 1.5 -10 7 -10.5 c7 -0.5 12 5.5 10 12"/>
+            <path d="M9 -13 c4 -1 8 2 8 6"/>
+            <path d="M-11 -4 c-2 5 1 10 6 12"/>
+          </g>
+          <g transform="translate(24,32) scale(0.6)">
+            <path d="M0 0 c-1.5 -2.5 1 -5 3.5 -4.5 c3 0.7 4 4.5 2 7 c-2.5 3 -7.5 2.5 -9 -0.5 c-2.5 -4.5 1.5 -10 7 -10.5 c7 -0.5 12 5.5 10 12"/>
+          </g>
+          <g transform="translate(7,94) scale(0.55)">
+            <path d="M0 0 c-1.5 -2.5 1 -5 3.5 -4.5 c3 0.7 4 4.5 2 7 c-2.5 3 -7.5 2.5 -9 -0.5 c-2.5 -4.5 1.5 -10 7 -10.5 c7 -0.5 12 5.5 10 12"/>
+          </g>
+          <path d="M56 4 c2 -3 6 -4 9 -3" stroke-width="1.4"/>
+          <circle cx="66" cy="2.5" r="2" fill="url(#gld1)" stroke="none"/>
+        </g>
+      </svg>
+        <div class="logo-name">KHEDA&nbsp;SHAKH</div>
+      </div>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="monogram">
+    <svg width="150" height="112" viewBox="0 0 150 112">
+        <defs>
+          <linearGradient id="gld2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f6dfa0"/>
+            <stop offset="0.5" stop-color="#d4af37"/>
+            <stop offset="1" stop-color="#a8791e"/>
+          </linearGradient>
+        </defs>
+        <text x="36" y="92" font-family="Georgia, 'Times New Roman', serif" font-size="80" font-style="italic" fill="url(#gld2)">S</text>
+        <text x="70" y="96" font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="url(#gld2)">H</text>
+        <g fill="url(#gld2)" stroke="none">
+          <path d="M14 104 C7 88 5 66 13 48 C19 34 29 25 42 20" fill="none" stroke="url(#gld2)" stroke-width="2" stroke-linecap="round"/>
+          <g transform="translate(10,92) rotate(-40)"><path d="M0 0 C4 -6 12 -8 18 -6 C14 0 6 2 0 0 Z"/></g>
+          <g transform="translate(9,64) rotate(-70)"><path d="M0 0 C4 -6 12 -8 18 -6 C14 0 6 2 0 0 Z"/></g>
+          <g transform="translate(16,48) rotate(-105)"><path d="M0 0 C4 -6 12 -8 18 -6 C14 0 6 2 0 0 Z"/></g>
+          <g transform="translate(27,31) rotate(-135)"><path d="M0 0 C4 -6 12 -8 18 -6 C14 0 6 2 0 0 Z"/></g>
+          <g transform="translate(39,21) rotate(-160)"><path d="M0 0 C4 -6 12 -8 18 -6 C14 0 6 2 0 0 Z"/></g>
+        </g>
+        <g fill="none" stroke="url(#gld2)" stroke-width="1.6" stroke-linecap="round">
+          <g transform="translate(46,15)">
+            <path d="M0 0 c-1.5 -2.5 1 -5 3.5 -4.5 c3 0.7 4 4.5 2 7 c-2.5 3 -7.5 2.5 -9 -0.5 c-2.5 -4.5 1.5 -10 7 -10.5 c7 -0.5 12 5.5 10 12"/>
+            <path d="M9 -13 c4 -1 8 2 8 6"/>
+            <path d="M-11 -4 c-2 5 1 10 6 12"/>
+          </g>
+          <g transform="translate(11,68) scale(0.85)">
+            <path d="M0 0 c-1.5 -2.5 1 -5 3.5 -4.5 c3 0.7 4 4.5 2 7 c-2.5 3 -7.5 2.5 -9 -0.5 c-2.5 -4.5 1.5 -10 7 -10.5 c7 -0.5 12 5.5 10 12"/>
+            <path d="M9 -13 c4 -1 8 2 8 6"/>
+            <path d="M-11 -4 c-2 5 1 10 6 12"/>
+          </g>
+          <g transform="translate(24,32) scale(0.6)">
+            <path d="M0 0 c-1.5 -2.5 1 -5 3.5 -4.5 c3 0.7 4 4.5 2 7 c-2.5 3 -7.5 2.5 -9 -0.5 c-2.5 -4.5 1.5 -10 7 -10.5 c7 -0.5 12 5.5 10 12"/>
+          </g>
+          <g transform="translate(7,94) scale(0.55)">
+            <path d="M0 0 c-1.5 -2.5 1 -5 3.5 -4.5 c3 0.7 4 4.5 2 7 c-2.5 3 -7.5 2.5 -9 -0.5 c-2.5 -4.5 1.5 -10 7 -10.5 c7 -0.5 12 5.5 10 12"/>
+          </g>
+          <path d="M56 4 c2 -3 6 -4 9 -3" stroke-width="1.4"/>
+          <circle cx="66" cy="2.5" r="2" fill="url(#gld2)" stroke="none"/>
+        </g>
+      </svg>
+  </div>
+  <h1>Элегантность <span>в каждой детали</span></h1>
+  <p>Женская одежда, уходовая косметика и сумки KHEDA SHAKH. Новые коллекции каждую неделю.</p>
+  <a href="#catalog" class="btn">Смотреть каталог</a>
+  <div class="scroll-hint">⌄</div>
+</div>
+
+<section id="catalog">
+  <h2 class="sec-title">Наш <span>каталог</span></h2>
+  <div class="divider"></div>
+  <p class="sec-sub">Новинки этой недели</p>
+  <div class="grid">
+    <div class="card">
+      <div class="card-img">👗</div>
+      <div class="card-body">
+        <span class="badge">NEW</span>
+        <h3>Платье «Лунный сад»</h3>
+        <p>Струящийся шёлк, глубокий чёрный оттенок и золотая отделка ворота.</p>
+        <div class="price">8 900 ₽</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img">👜</div>
+      <div class="card-body">
+        <span class="badge">NEW</span>
+        <h3>Сумка «Roses Noires»</h3>
+        <p>Натуральная кожа, золотая фурнитура и вышитая роза на клапане.</p>
+        <div class="price">12 400 ₽</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img">🌸</div>
+      <div class="card-body">
+        <span class="badge">ХИТ</span>
+        <h3>Сыворотка «Gold Bloom»</h3>
+        <p>Уходовое масло с экстрактом белой розы и частицами 24K золота.</p>
+        <div class="price">3 200 ₽</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-img">🧣</div>
+      <div class="card-body">
+        <h3>Палантин «Sahara»</h3>
+        <p>Лёгкий шёлковый палантин с цветочным орнаментом по краю.</p>
+        <div class="price">4 700 ₽</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <h2 class="sec-title">О <span>нас</span></h2>
+  <div class="divider"></div>
+  <p class="about-text">
+    KHEDA SHAKH — это история об элегантности, сотканной с любовью.
+    Мы создаём одежду и уходовую косметику, в которых каждая деталь
+    имеет значение: от золотого стежка до аромата розы в сыворотке.
+    Новые коллекции каждую неделю — потому что красота не стоит на месте.
+  </p>
+</section>
+
+<section id="reviews">
+  <h2 class="sec-title">От<span>зывы</span></h2>
+  <div class="divider"></div>
+  <p class="sec-sub">Что говорят наши клиентки</p>
+  <div class="reviews">
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <p>Платье шьётся идеально по фигуре, а упаковка — как подарок из люксового бутика. Влюбилась с первого взгляда!</p>
+      <div class="who">— Амина, Грозный</div>
+    </div>
+    <div class="review">
+      <div class="stars">★★★★★</div>
+      <p>Сыворотка творит чудеса: кожа стала мягкой уже через неделю. Золотая коробочка отлично смотрится на туалетном столике.</p>
+      <div class="who">— Мадина, Гудермес</div>
+    </div>
+    <div class="review">
+      <div class="stars">★★★★☆</div>
+      <p>Сумка пришла быстрее, чем обещали. Кожа мягкая, роза вышита аккуратно. Однозначно закажу ещё!</p>
+      <div class="who">— Хава, Урус-Мартан</div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <h2 class="sec-title">Кон<span>такты</span></h2>
+  <div class="divider"></div>
+  <div class="contact-wrap">
+    <p class="contact-item">📞 <a href="tel:+79284666565">+7 (928) 466-65-65</a></p>
+    <p class="contact-item">✉ <a href="mailto:hello@khedashakh.ru">hello@khedashakh.ru</a></p>
+    <p class="contact-item">📍 Грозный, ул. Примерная, 1</p>
+    <p class="contact-item">💬 <a href="https://wa.me/79284666565?text=Здравствуйте!%20Хочу%20сделать%20заказ%20в%20KHEDA%20SHAKH" target="_blank" rel="noopener">Написать в WhatsApp — заказ прямо в чат</a></p>
+    <form onsubmit="event.preventDefault(); this.innerHTML='<p style=&quot;color:#d4af37;text-align:center;padding:20px&quot;>Спасибо! Мы свяжемся с вами очень скоро 🌹</p>';">
+      <input type="text" placeholder="Ваше имя" required>
+      <input type="tel" placeholder="Телефон" required>
+      <textarea rows="3" placeholder="Ваше сообщение"></textarea>
+      <button class="btn" type="submit">Отправить</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">KHEDA SHAKH</div>
+  <div>© 2026 Все права защищены · Элегантность в каждой детали<br>Автор магазина — Heda</div>
+</footer>
+
+
+<a class="wa-float" href="https://wa.me/79284666565?text=Здравствуйте!%20Хочу%20сделать%20заказ%20в%20KHEDA%20SHAKH" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4 29l7.3-2.3c1.9 1 4 1.6 6.2 1.6h.5c6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.3.8-1.7 1.6-2.3 1.7-.6.1-1.4.1-2.2-.2-.5-.2-1.2-.4-2-.8-3.6-1.6-5.9-5.2-6.1-5.5-.2-.2-1.4-1.9-1.4-3.6 0-1.7.9-2.5 1.2-2.9.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6.3.8 1 2.6 1.1 2.8.1.2.2.4 0 .7-.1.2-.2.4-.4.6l-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.5 1.2c.4.2.6.3.7.4.1.2.1.8-.2 1.6z"/></svg>
+  Заказать в WhatsApp
+</a>
+
+</body>
+</html>
